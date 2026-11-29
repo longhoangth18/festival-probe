@@ -22,7 +22,7 @@ function finish(txt) {
   const t0 = Date.now();
   try {
     const h = Object.assign({'Content-Type': 'application/json', 'X-CHANNEL': 'LP', 'X-LANGUAGE': 'vi'}, extra);
-    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 25000);
+    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 55000);
     const r = await fetch(base + p, {method: m, headers: h, body: (m === 'GET' || m === 'HEAD') ? undefined : b, signal: ac.signal});
     clearTimeout(to);
     const t = await r.text();
