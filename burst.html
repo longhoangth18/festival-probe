@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>burst</title></head>
+<body>
+<pre id="out">pending</pre>
+<script>
+const q = new URLSearchParams(location.search);
+const base = q.get('base') || 'https://festival.vps.com.vn';
+const p = q.get('p') || '/ipo-festival-be/registration/storage-status';
+const m = (q.get('m') || 'POST').toUpperCase();
+const b = q.get('b') || '{}';
+const n = parseInt(q.get('n') || '50', 10);
+const out = document.getElementById('out');
+function rid() { return new Date().toISOString().slice(0,10) + '_' + crypto.randomUUID(); }
+(async () => {
+  const t0 = Date.now();
+  const ps = [];
+  for (let i = 0; i < n; i++) {
+    ps.push(fetch(base + p, {
+      method: m,
+      headers: {'Content-Type': 'application/json', 'X-CHANNEL': 'LP', 'X-LANGUAGE': 'vi', 'X-REQUEST-ID': rid()},
+      body: m === 'GET' ? undefined : b
+    }).then(async r => r.status + ':' + (await r.text()).slice(0, 120)).catch(e => 'ERR:' + e.message));
+  }
+  const rs = await Promise.all(ps);
+  const tally = {};
+  rs.forEach(r => { const k = r.split(':')[0]; tally[k] = (tally[k] || 0) + 1; });
+  out.textContent = 'N=' + n + ' MS=' + (Date.now() - t0) + '\nTALLY=' + JSON.stringify(tally) + '\nSAMPLE=' + rs.slice(0, 3).join('\n');
+  const d = document.createElement('div'); d.id = 'done'; d.textContent = 'ok'; document.body.appendChild(d);
+  document.title = 'done';
+})();
+</script>
+</body></html>
