@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>probe</title></head>
+<body>
+<pre id="out">pending</pre>
+<script>
+const q = new URLSearchParams(location.search);
+const base = q.get('base') || 'https://festival.vps.com.vn';
+const p = q.get('p') || '/';
+const m = (q.get('m') || 'GET').toUpperCase();
+const b = q.get('b') || '';
+const extra = q.get('h') ? JSON.parse(q.get('h')) : {};
+const out = document.getElementById('out');
+(async () => {
+  const t0 = Date.now();
+  try {
+    const h = Object.assign({'Content-Type': 'application/json', 'X-CHANNEL': 'LP', 'X-LANGUAGE': 'vi'}, extra);
+    const r = await fetch(base + p, {method: m, headers: h, body: (m === 'GET' || m === 'HEAD') ? undefined : b});
+    const t = await r.text();
+    out.textContent = 'STATUS=' + r.status + ' MS=' + (Date.now() - t0) + '\nHDRS=' + JSON.stringify(Object.fromEntries(r.headers)) + '\nBODY=' + t;
+  } catch (e) {
+    out.textContent = 'ERR=' + e.name + ': ' + e.message + ' MS=' + (Date.now() - t0);
+  }
+  document.title = 'done';
+})();
+</script>
+</body></html>
