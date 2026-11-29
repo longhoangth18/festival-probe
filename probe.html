@@ -26,7 +26,7 @@ function finish(txt) {
     const r = await fetch(base + p, {method: m, headers: h, body: (m === 'GET' || m === 'HEAD') ? undefined : b, signal: ac.signal});
     clearTimeout(to);
     const t = await r.text();
-    finish('STATUS=' + r.status + ' MS=' + (Date.now() - t0) + '\nHDRS=' + JSON.stringify(Object.fromEntries(r.headers)) + '\nBODY=' + t);
+    finish('BLEN=' + b.length + ' HLEN=' + JSON.stringify(h).length + '\nSTATUS=' + r.status + ' MS=' + (Date.now() - t0) + '\nHDRS=' + JSON.stringify(Object.fromEntries(r.headers)) + '\nBODY=' + t);
   } catch (e) {
     finish('ERR=' + e.name + ': ' + e.message + ' MS=' + (Date.now() - t0));
   }
