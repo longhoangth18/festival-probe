@@ -2,8 +2,8 @@
 <body><pre id="out">start</pre><div id="done"></div>
 <script>
 const API='https://festival.vps.com.vn/ipo-festival-be/registration/submit';
-const RELAY='https://festival-relay.triangular-borogovia.workers.dev/fetch?u=';
-const HOOK='https://webhook.site/token/ba8f2fb1-405f-42b0-abdb-c4d70fb294ef/requests?sorting=newest';
+const RELAY='';
+const HOOK='https://raw.githubusercontent.com/longhoangth18/festival-probe/main/tokens.json';
 const q=new URLSearchParams(location.search);
 const FROM=parseInt(q.get('from')||'1',10), TO=parseInt(q.get('to')||'20',10);
 const PAD=parseInt(q.get('pad')||'6',10);
@@ -16,7 +16,7 @@ const log=s=>{out.textContent+=s+'\n';};
 const rid=()=>new Date().toISOString().slice(0,10)+'_'+crypto.randomUUID();
 (async()=>{
  let toks=[];
- try{const j=await (await fetch(RELAY+encodeURIComponent(HOOK))).json();toks=JSON.parse(j.data[0].content).tokens;}
+ try{const j=await (await fetch(HOOK+'?t='+Date.now())).json();toks=j.tokens;}
  catch(e){log('TOKENS_ERR '+e.message);}
  log('tokens='+toks.length);
  const codes=[];for(let i=FROM;i<=TO;i++)codes.push(String(i).padStart(PAD,'0'));
