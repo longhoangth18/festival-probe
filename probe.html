@@ -10,20 +10,24 @@ const m = (q.get('m') || 'GET').toUpperCase();
 const b = q.get('b') || '';
 const extra = q.get('h') ? JSON.parse(q.get('h')) : {};
 const out = document.getElementById('out');
+function finish(txt) {
+  out.textContent = txt;
+  const d = document.createElement('div');
+  d.id = 'done';
+  d.textContent = 'ok';
+  document.body.appendChild(d);
+  document.title = 'done';
+}
 (async () => {
   const t0 = Date.now();
   try {
     const h = Object.assign({'Content-Type': 'application/json', 'X-CHANNEL': 'LP', 'X-LANGUAGE': 'vi'}, extra);
     const r = await fetch(base + p, {method: m, headers: h, body: (m === 'GET' || m === 'HEAD') ? undefined : b});
     const t = await r.text();
-    out.textContent = 'STATUS=' + r.status + ' MS=' + (Date.now() - t0) + '\nHDRS=' + JSON.stringify(Object.fromEntries(r.headers)) + '\nBODY=' + t;
+    finish('STATUS=' + r.status + ' MS=' + (Date.now() - t0) + '\nHDRS=' + JSON.stringify(Object.fromEntries(r.headers)) + '\nBODY=' + t);
   } catch (e) {
-    out.textContent = 'ERR=' + e.name + ': ' + e.message + ' MS=' + (Date.now() - t0);
+    finish('ERR=' + e.name + ': ' + e.message + ' MS=' + (Date.now() - t0));
   }
-  if(!document.getElementById('done')){const d=document.createElement('div');d.id='done';d.textContent='ok';document.body.appendChild(d);
-  }
-  document.title = 'done';
-  const d=document.createElement('div');d.id='done';d.textContent='ok';document.body.appendChild(d);
 })();
 </script>
 </body></html>
