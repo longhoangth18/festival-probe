@@ -26,6 +26,8 @@ function rid() {
 (async () => {
   const t0 = Date.now();
   try {
+    for (let i=0;i<40 && !window.grecaptcha;i++) await new Promise(r=>setTimeout(r,500));
+    if (!window.grecaptcha) throw new Error('grecaptcha never loaded');
     await new Promise(res => grecaptcha.ready(res));
     const token = await grecaptcha.execute(KEY, {action});
     const payload = body.replace('__TOKEN__', token);
