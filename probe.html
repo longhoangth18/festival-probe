@@ -20,7 +20,10 @@ const out = document.getElementById('out');
   } catch (e) {
     out.textContent = 'ERR=' + e.name + ': ' + e.message + ' MS=' + (Date.now() - t0);
   }
+  if(!document.getElementById('done')){const d=document.createElement('div');d.id='done';d.textContent='ok';document.body.appendChild(d);
+  }
   document.title = 'done';
+  const d=document.createElement('div');d.id='done';d.textContent='ok';document.body.appendChild(d);
 })();
 </script>
 </body></html>
