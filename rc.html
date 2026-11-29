@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>rc</title>
+<script src="https://www.google.com/recaptcha/api.js?render=6LfYwxksAAAAAAyk74W2lcftpzH72lKU_GUnJrdQ" async defer></script>
+</head><body>
+<pre id="out">pending</pre>
+<script>
+const KEY = '6LfYwxksAAAAAAyk74W2lcftpzH72lKU_GUnJrdQ';
+const q = new URLSearchParams(location.search);
+const base = q.get('base') || 'https://festival.vps.com.vn';
+const p = q.get('p') || '/ipo-festival-be/registration/submit';
+const body = q.get('b') || '{}';
+const action = q.get('a') || 'RESGISFORM';
+const out = document.getElementById('out');
+function finish(txt) {
+  out.textContent = txt;
+  const d = document.createElement('div');
+  d.id = 'done';
+  d.textContent = 'ok';
+  document.body.appendChild(d);
+  document.title = 'done';
+}
+function rid() {
+  const d = new Date().toISOString().slice(0, 10);
+  return d + '_' + crypto.randomUUID();
+}
+(async () => {
+  const t0 = Date.now();
+  try {
+    await new Promise(res => grecaptcha.ready(res));
+    const token = await grecaptcha.execute(KEY, {action});
+    const payload = body.replace('__TOKEN__', token);
+    const r = await fetch(base + p, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CHANNEL': 'LP', 'X-LANGUAGE': 'vi', 'X-REQUEST-ID': rid()},
+      body: payload
+    });
+    const t = await r.text();
+    finish('TOKENLEN=' + token.length + ' STATUS=' + r.status + ' MS=' + (Date.now() - t0) + '\nBODY=' + t);
+  } catch (e) {
+    finish('ERR=' + e.name + ': ' + e.message + ' MS=' + (Date.now() - t0));
+  }
+})();
+</script>
+</body></html>
